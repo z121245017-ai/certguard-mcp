@@ -1,0 +1,40 @@
+{
+  "name": "certguard-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline X.509 certificate chain, SPKI private-key/CSR parity, RFC 6125 wildcard SAN, and gateway serial/pin MCP server, CLI, and GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "author": "z121245017-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z121245017-ai/certguard-mcp.git"
+  },
+  "homepage": "https://github.com/z121245017-ai/certguard-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/z121245017-ai/certguard-mcp/issues"
+  },
+  "bin": {
+    "certguard-mcp": "./bin/certguard-mcp.mjs",
+    "certguard-action": "./bin/github-action.mjs"
+  },
+  "main": "./src/mcpServer.mjs",
+  "scripts": {
+    "start": "node ./bin/certguard-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x509",
+    "tls",
+    "ssl",
+    "certificate",
+    "spki",
+    "rfc6125",
+    "pkcs8",
+    "github-actions"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

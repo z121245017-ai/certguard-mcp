@@ -1,0 +1,51 @@
+name: 'CertGuard X.509 Certificate Chain & Expiry CI Gate'
+description: 'Audit repository public .pem, .crt, and .cer certificate bundles for expired/expiring certs, inverted chains, weak keys, and RFC 6125 SAN mismatches.'
+author: 'z121245017-ai'
+
+branding:
+  icon: 'lock'
+  color: 'blue'
+
+inputs:
+  paths:
+    description: 'Newline-, comma-, or space-separated files or directories scanned for public .pem, .crt, or .cer X.509 certificate bundles.'
+    required: false
+    default: '.'
+  min-days-remaining:
+    description: 'Minimum remaining certificate validity days before failing or warning in CI.'
+    required: false
+    default: '30'
+  hostname:
+    description: 'Optional target hostname or IP literal validated against leaf SubjectAltName (RFC 6125).'
+    required: false
+    default: ''
+  require-intermediate:
+    description: 'When true, flags single-leaf server bundles that omit an Intermediate CA certificate.'
+    required: false
+    default: 'false'
+  fail-on-expiring:
+    description: 'When true, fails the CI check when any certificate expires within min-days-remaining.'
+    required: false
+    default: 'true'
+  ignore:
+    description: 'Comma-separated directory names skipped during workspace certificate discovery.'
+    required: false
+    default: 'node_modules,.git,dist,build,coverage,vendor,test,tests'
+
+outputs:
+  scanned-files:
+    description: 'Total count of public X.509 certificate files audited.'
+  blocking-issues:
+    description: 'Total count of blocking certificate chain, expiry, key-strength, or SAN hazards.'
+  expiring-certs:
+    description: 'Count of certificates already expired or expiring within min-days-remaining.'
+  lowest-days-remaining:
+    description: 'Smallest days-remaining value observed across all audited certificates.'
+  passed:
+    description: 'Boolean string ("true" or "false") indicating whether all certificate bundles passed the CI gate.'
+  report-json:
+    description: 'Structured JSON summary of all audited certificate files and findings.'
+
+runs:
+  using: 'node20'
+  main: 'bin/github-action.mjs'
