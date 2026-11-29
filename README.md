@@ -2,6 +2,10 @@
 
 [![z121245017-ai/certguard-mcp MCP server](https://glama.ai/mcp/servers/z121245017-ai/certguard-mcp/badges/score.svg)](https://glama.ai/mcp/servers/z121245017-ai/certguard-mcp)
 
+> - **Interactive Browser Sandbox (6 Tools, Zero Upload)**: **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)** — Test companion offline DevSecOps, lockfile compliance, and binary header forensic engines in browser RAM (`connect-src 'none'`).
+> - **Open-Core Edition Split**: This MIT repo provides the full local CLI, `stdio` MCP server, and `@v1` GitHub Action; NovaCraft's commercial Pro line provides portable air-gapped single-file HTML workbenches and batch audit exports for internal teams.
+> - **Self-Serve Commercial Checkout**: Unlock individual Pro studios (`$6.90–$9.90`) or the **8-in-1 Offline Developer Suite (`$29.00`)** via Base `USDC` / BSC `USDT` at **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)**.
+
 Zero-dependency, 100% offline **Model Context Protocol (`MCP`) Server**, **CLI**, and **GitHub Action** enabling AI coding agents (Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity) and pull-request CI pipelines to audit **X.509 PEM/DER certificate chains**, prove mathematical **`SubjectPublicKeyInfo` (`SPKI`) parity across Certificate, CSR, and Private Key without exposing private key scalars**, validate **RFC 6125 wildcard `SubjectAltName` coverage**, and extract **gateway hexadecimal serial numbers & SHA-256 SPKI pins**.
 
 ## MCP Tools Exposed (`stdio`)
